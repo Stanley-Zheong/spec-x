@@ -222,7 +222,7 @@ export function loadTemplate(
  *
  * Schema resolution order:
  * 1. Explicit schemaName parameter (if provided)
- * 2. Schema from .openspec.yaml metadata (if exists in change directory)
+ * 2. Schema from .spec-x.yaml metadata (if exists in change directory)
  * 3. Default 'spec-driven'
  *
  * @param projectRoot - Project root directory
@@ -237,7 +237,7 @@ export function loadChangeContext(
   options: LoadChangeContextOptions = {}
 ): ChangeContext {
   const changeDir = FileSystemUtils.canonicalizeExistingPath(
-    options.changeDir ?? path.join(projectRoot, 'openspec', 'changes', changeName)
+    options.changeDir ?? path.join(projectRoot, 'spec-x', 'changes', changeName)
   );
 
   // Resolve schema: explicit > metadata > default
@@ -463,7 +463,7 @@ function buildNextSteps(
 
   if (readyArtifact) {
     steps.push(
-      `Run openspec instructions ${readyArtifact.id} --change "${context.changeName}" --json before writing that artifact.`
+      `Run spec-x instructions ${readyArtifact.id} --change "${context.changeName}" --json before writing that artifact.`
     );
   } else if (context.graph.isComplete(context.completed)) {
     steps.push('All planning artifacts are complete; review tasks before implementation.');

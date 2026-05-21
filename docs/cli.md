@@ -1,12 +1,12 @@
 # CLI Reference
 
-The OpenSpec CLI (`openspec`) provides terminal commands for project setup, validation, status inspection, and management. These commands complement the AI slash commands (like `/opsx:propose`) documented in [Commands](commands.md).
+The spec-x CLI (`spec-x`) provides terminal commands for project setup, validation, status inspection, and management. These commands complement the AI slash commands (like `/opsx:propose`) documented in [Commands](commands.md).
 
 ## Summary
 
 | Category | Commands | Purpose |
 |----------|----------|---------|
-| **Setup** | `init`, `update` | Initialize and update OpenSpec in your project |
+| **Setup** | `init`, `update` | Initialize and update spec-x in your project |
 | **Workspaces (beta)** | `workspace setup`, `workspace list`, `workspace ls`, `workspace link`, `workspace relink`, `workspace doctor`, `workspace update`, `workspace open` | Set up planning across linked repos or folders |
 | **Browsing** | `list`, `view`, `show` | Explore changes and specs |
 | **Validation** | `validate` | Check changes and specs for issues |
@@ -28,11 +28,11 @@ These commands are interactive and designed for terminal use:
 
 | Command | Purpose |
 |---------|---------|
-| `openspec init` | Initialize project (interactive prompts) |
-| `openspec view` | Interactive dashboard |
-| `openspec config edit` | Open config in editor |
-| `openspec feedback` | Submit feedback via GitHub |
-| `openspec completion install` | Install shell completions |
+| `spec-x init` | Initialize project (interactive prompts) |
+| `spec-x view` | Interactive dashboard |
+| `spec-x config edit` | Open config in editor |
+| `spec-x feedback` | Submit feedback via GitHub |
+| `spec-x completion install` | Install shell completions |
 
 ### Agent-Compatible Commands
 
@@ -40,19 +40,19 @@ These commands support `--json` output for programmatic use by AI agents and scr
 
 | Command | Human Use | Agent Use |
 |---------|-----------|-----------|
-| `openspec list` | Browse changes/specs | `--json` for structured data |
-| `openspec show <item>` | Read content | `--json` for parsing |
-| `openspec validate` | Check for issues | `--all --json` for bulk validation |
-| `openspec status` | See artifact progress | `--json` for structured status |
-| `openspec instructions` | Get next steps | `--json` for agent instructions |
-| `openspec templates` | Find template paths | `--json` for path resolution |
-| `openspec schemas` | List available schemas | `--json` for schema discovery |
-| `openspec workspace setup --no-interactive` | Create a workspace with explicit inputs | `--json` for structured setup output |
-| `openspec workspace list` | Browse known workspaces | `--json` for typed workspace objects |
-| `openspec workspace link` | Link a repo or folder | `--json` for structured link output |
-| `openspec workspace relink` | Repair a linked path | `--json` for structured link output |
-| `openspec workspace doctor` | Check one workspace | `--json` for structured status output |
-| `openspec workspace update` | Refresh workspace-local agent skills | `--tools` selects agents; profile selects workflows |
+| `spec-x list` | Browse changes/specs | `--json` for structured data |
+| `spec-x show <item>` | Read content | `--json` for parsing |
+| `spec-x validate` | Check for issues | `--all --json` for bulk validation |
+| `spec-x status` | See artifact progress | `--json` for structured status |
+| `spec-x instructions` | Get next steps | `--json` for agent instructions |
+| `spec-x templates` | Find template paths | `--json` for path resolution |
+| `spec-x schemas` | List available schemas | `--json` for schema discovery |
+| `spec-x workspace setup --no-interactive` | Create a workspace with explicit inputs | `--json` for structured setup output |
+| `spec-x workspace list` | Browse known workspaces | `--json` for typed workspace objects |
+| `spec-x workspace link` | Link a repo or folder | `--json` for structured link output |
+| `spec-x workspace relink` | Repair a linked path | `--json` for structured link output |
+| `spec-x workspace doctor` | Check one workspace | `--json` for structured status output |
+| `spec-x workspace update` | Refresh workspace-local agent skills | `--tools` selects agents; profile selects workflows |
 
 ---
 
@@ -70,14 +70,14 @@ These options work with all commands:
 
 ## Setup Commands
 
-### `openspec init`
+### `spec-x init`
 
-Initialize OpenSpec in your project. Creates the folder structure and configures AI tool integrations.
+Initialize spec-x in your project. Creates the folder structure and configures AI tool integrations.
 
 Default behavior uses global config defaults: profile `core`, delivery `both`, workflows `propose, explore, apply, sync, archive`.
 
 ```
-openspec init [path] [options]
+spec-x init [path] [options]
 ```
 
 **Arguments:**
@@ -94,7 +94,7 @@ openspec init [path] [options]
 | `--force` | Auto-cleanup legacy files without prompting |
 | `--profile <profile>` | Override global profile for this init run (`core` or `custom`) |
 
-`--profile custom` uses whatever workflows are currently selected in global config (`openspec config profile`).
+`--profile custom` uses whatever workflows are currently selected in global config (`spec-x config profile`).
 
 **Supported tool IDs (`--tools`):** `amazon-q`, `antigravity`, `auggie`, `bob`, `claude`, `cline`, `codex`, `forgecode`, `codebuddy`, `continue`, `costrict`, `crush`, `cursor`, `factory`, `gemini`, `github-copilot`, `iflow`, `junie`, `kilocode`, `kimi`, `kiro`, `opencode`, `pi`, `qoder`, `lingma`, `qwen`, `roocode`, `trae`, `windsurf`
 
@@ -102,28 +102,28 @@ openspec init [path] [options]
 
 ```bash
 # Interactive initialization
-openspec init
+spec-x init
 
 # Initialize in a specific directory
-openspec init ./my-project
+spec-x init ./my-project
 
 # Non-interactive: configure for Claude and Cursor
-openspec init --tools claude,cursor
+spec-x init --tools claude,cursor
 
 # Configure for all supported tools
-openspec init --tools all
+spec-x init --tools all
 
 # Override profile for this run
-openspec init --profile core
+spec-x init --profile core
 
 # Skip prompts and auto-cleanup legacy files
-openspec init --force
+spec-x init --force
 ```
 
 **What it creates:**
 
 ```
-openspec/
+spec-x/
 ├── specs/              # Your specifications (source of truth)
 ├── changes/            # Proposed changes
 └── config.yaml         # Project configuration
@@ -136,12 +136,12 @@ openspec/
 
 ---
 
-### `openspec update`
+### `spec-x update`
 
-Update OpenSpec instruction files after upgrading the CLI. Re-generates AI tool configuration files using your current global profile, selected workflows, and delivery mode.
+Update spec-x instruction files after upgrading the CLI. Re-generates AI tool configuration files using your current global profile, selected workflows, and delivery mode.
 
 ```
-openspec update [path] [options]
+spec-x update [path] [options]
 ```
 
 **Arguments:**
@@ -160,8 +160,8 @@ openspec update [path] [options]
 
 ```bash
 # Update instruction files after npm upgrade
-npm update @fission-ai/openspec
-openspec update
+npm update @fission-ai/spec-x
+spec-x update
 ```
 
 ---
@@ -170,14 +170,14 @@ openspec update
 
 Workspace commands are under active development and are not ready for use yet. Do not build external automation, integrations, or long-lived workflows on top of this command surface; command behavior, state files, and JSON output can change at any point.
 
-Coordination workspaces are planning homes for work that spans multiple repos or folders. Workspace visibility is not change commitment: link the repos or folders OpenSpec should know about, then create changes when you are ready to plan specific work.
+Coordination workspaces are planning homes for work that spans multiple repos or folders. Workspace visibility is not change commitment: link the repos or folders spec-x should know about, then create changes when you are ready to plan specific work.
 
-### `openspec workspace setup`
+### `spec-x workspace setup`
 
-Create a workspace in the standard OpenSpec workspace location and link at least one existing repo or folder.
+Create a workspace in the standard spec-x workspace location and link at least one existing repo or folder.
 
 ```bash
-openspec workspace setup [options]
+spec-x workspace setup [options]
 ```
 
 **Options:**
@@ -188,41 +188,41 @@ openspec workspace setup [options]
 | `--link <path>` | Link an existing repo or folder and infer the link name from the folder name |
 | `--link <name>=<path>` | Link an existing repo or folder with an explicit link name |
 | `--opener <id>` | Store a preferred opener during non-interactive setup: `codex`, `claude`, `github-copilot`, or `editor` |
-| `--tools <tools>` | Install workspace-local OpenSpec skills for agents. Use `all`, `none`, or comma-separated tool IDs |
+| `--tools <tools>` | Install workspace-local spec-x skills for agents. Use `all`, `none`, or comma-separated tool IDs |
 | `--no-interactive` | Disable prompts; requires `--name` and at least one `--link` |
 | `--json` | Output JSON; requires `--no-interactive` |
 
 **Examples:**
 
 ```bash
-openspec workspace setup
-openspec workspace setup --no-interactive --name platform --link /repos/api --link web=/repos/web
-openspec workspace setup --no-interactive --name platform --link /repos/api --opener codex
-openspec workspace setup --no-interactive --name platform --link /repos/api --tools codex,claude
-openspec workspace setup --no-interactive --json --name checkout --link /repos/platform/apps/checkout
+spec-x workspace setup
+spec-x workspace setup --no-interactive --name platform --link /repos/api --link web=/repos/web
+spec-x workspace setup --no-interactive --name platform --link /repos/api --opener codex
+spec-x workspace setup --no-interactive --name platform --link /repos/api --tools codex,claude
+spec-x workspace setup --no-interactive --json --name checkout --link /repos/platform/apps/checkout
 ```
 
-Interactive setup asks for a preferred opener and can install workspace-local OpenSpec skills for selected agents. Non-interactive setup stores a preferred opener only when `--opener` is provided; otherwise `workspace open` prompts later in interactive terminals when a supported opener is available, or asks scripts to pass `--agent <tool>` or `--editor`.
+Interactive setup asks for a preferred opener and can install workspace-local spec-x skills for selected agents. Non-interactive setup stores a preferred opener only when `--opener` is provided; otherwise `workspace open` prompts later in interactive terminals when a supported opener is available, or asks scripts to pass `--agent <tool>` or `--editor`.
 
 Workspace skill installation is skills-only in this beta slice: even if global delivery is `commands` or `both`, workspace setup writes agent skill folders in the workspace root and does not create slash command files. The active global profile chooses which workflow skills are installed; `--tools` chooses which agents receive them. If `--tools` is omitted in non-interactive setup, no skills are installed and `workspace update --tools <ids>` can add them later.
 
-### `openspec workspace list`
+### `spec-x workspace list`
 
-List known OpenSpec workspaces from the local registry.
+List known spec-x workspaces from the local registry.
 
 ```bash
-openspec workspace list [--json]
-openspec workspace ls [--json]
+spec-x workspace list [--json]
+spec-x workspace ls [--json]
 ```
 
 The list shows each workspace location and linked repos or folders. Stale registry records are reported but not changed.
 
-### `openspec workspace link`
+### `spec-x workspace link`
 
 Record an existing repo or folder for one workspace.
 
 ```bash
-openspec workspace link [name] <path> [options]
+spec-x workspace link [name] <path> [options]
 ```
 
 **Options:**
@@ -236,29 +236,29 @@ openspec workspace link [name] <path> [options]
 **Examples:**
 
 ```bash
-openspec workspace link /repos/api
-openspec workspace link api-service /repos/api
-openspec workspace link --workspace platform /repos/platform/apps/checkout
+spec-x workspace link /repos/api
+spec-x workspace link api-service /repos/api
+spec-x workspace link --workspace platform /repos/platform/apps/checkout
 ```
 
-The path must already exist. Relative paths are resolved against the command's current directory before OpenSpec stores the verified absolute path in machine-local workspace state. Linked paths can be full repos, packages, services, apps, or folders without repo-local `openspec/` state.
+The path must already exist. Relative paths are resolved against the command's current directory before spec-x stores the verified absolute path in machine-local workspace state. Linked paths can be full repos, packages, services, apps, or folders without repo-local `spec-x/` state.
 
-### `openspec workspace relink`
+### `spec-x workspace relink`
 
 Repair or change the local path for an existing link.
 
 ```bash
-openspec workspace relink <name> <path> [options]
+spec-x workspace relink <name> <path> [options]
 ```
 
 The path must already exist. Relink updates only the machine-local path for the stable link name.
 
-### `openspec workspace doctor`
+### `spec-x workspace doctor`
 
 Check what one workspace can resolve on the current machine.
 
 ```bash
-openspec workspace doctor [options]
+spec-x workspace doctor [options]
 ```
 
 Doctor shows the workspace location, planning path, linked repos or folders, missing paths, repo-local specs paths when present, and suggested fixes. It reports issues only; it does not repair them automatically.
@@ -267,12 +267,12 @@ Commands that need one workspace use the current workspace when run from inside 
 
 JSON responses use typed objects plus `status` arrays. Primary data lives in `workspace`, `workspaces`, or `link`; warnings and errors live in `status`.
 
-### `openspec workspace update`
+### `spec-x workspace update`
 
-Refresh workspace-local OpenSpec skills from the active global profile.
+Refresh workspace-local spec-x skills from the active global profile.
 
 ```bash
-openspec workspace update [name] [options]
+spec-x workspace update [name] [options]
 ```
 
 **Options:**
@@ -287,22 +287,22 @@ openspec workspace update [name] [options]
 **Examples:**
 
 ```bash
-openspec workspace update
-openspec workspace update platform
-openspec workspace update --workspace platform --tools codex,claude
-openspec workspace update --workspace platform --tools none
+spec-x workspace update
+spec-x workspace update platform
+spec-x workspace update --workspace platform --tools codex,claude
+spec-x workspace update --workspace platform --tools none
 ```
 
-`workspace update` reuses the stored workspace skill agent selection when `--tools` is omitted. Passing `--tools` replaces that stored selection. It refreshes only OpenSpec-managed workflow skill directories in the workspace root, removes deselected managed workflow skills, and leaves linked repos and folders untouched.
+`workspace update` reuses the stored workspace skill agent selection when `--tools` is omitted. Passing `--tools` replaces that stored selection. It refreshes only spec-x-managed workflow skill directories in the workspace root, removes deselected managed workflow skills, and leaves linked repos and folders untouched.
 
-Running `openspec update` from inside a workspace planning home redirects to `openspec workspace update`; run `openspec update` inside repo-local projects when you want repo-owned tool files updated.
+Running `spec-x update` from inside a workspace planning home redirects to `spec-x workspace update`; run `spec-x update` inside repo-local projects when you want repo-owned tool files updated.
 
-### `openspec workspace open`
+### `spec-x workspace open`
 
 Open a workspace working set through the stored preferred opener, a one-session agent override, or VS Code editor mode.
 
 ```bash
-openspec workspace open [name] [options]
+spec-x workspace open [name] [options]
 ```
 
 **Options:**
@@ -317,31 +317,31 @@ openspec workspace open [name] [options]
 **Examples:**
 
 ```bash
-openspec workspace open
-openspec workspace open platform
-openspec workspace open platform --agent github-copilot
-openspec workspace open --agent codex
-openspec workspace open --editor
+spec-x workspace open
+spec-x workspace open platform
+spec-x workspace open platform --agent github-copilot
+spec-x workspace open --agent codex
+spec-x workspace open --editor
 ```
 
 `workspace open` uses the current workspace when run inside one, auto-selects the only known workspace when run elsewhere, and asks the user to choose when multiple workspaces are known. `--agent` and `--editor` do not change the stored preferred opener. Passing both opener overrides is an error; choose either `--agent <tool>` or `--editor`.
 
-OpenSpec maintains `<workspace-name>.code-workspace` at the workspace root for VS Code editor and GitHub Copilot-in-VS-Code opens. That file is machine-local and ignored by default with a specific `<workspace-name>.code-workspace` `.gitignore` entry, so user-authored `*.code-workspace` files remain eligible for tracking.
+spec-x maintains `<workspace-name>.code-workspace` at the workspace root for VS Code editor and GitHub Copilot-in-VS-Code opens. That file is machine-local and ignored by default with a specific `<workspace-name>.code-workspace` `.gitignore` entry, so user-authored `*.code-workspace` files remain eligible for tracking.
 
 The maintained VS Code workspace includes the coordination root as `.` plus valid linked repos or folders as additional roots. VS Code displays those entries as a multi-root workspace.
 
-Root workspace open supports exploration and planning across linked repos or folders. Implementation edits should start only after an explicit user request and a normal OpenSpec implementation workflow.
+Root workspace open supports exploration and planning across linked repos or folders. Implementation edits should start only after an explicit user request and a normal spec-x implementation workflow.
 
 ---
 
 ## Browsing Commands
 
-### `openspec list`
+### `spec-x list`
 
 List changes or specs in your project.
 
 ```
-openspec list [options]
+spec-x list [options]
 ```
 
 **Options:**
@@ -357,13 +357,13 @@ openspec list [options]
 
 ```bash
 # List all active changes
-openspec list
+spec-x list
 
 # List all specs
-openspec list --specs
+spec-x list --specs
 
 # JSON output for scripts
-openspec list --json
+spec-x list --json
 ```
 
 **Output (text):**
@@ -376,24 +376,24 @@ Active changes:
 
 ---
 
-### `openspec view`
+### `spec-x view`
 
 Display an interactive dashboard for exploring specs and changes.
 
 ```
-openspec view
+spec-x view
 ```
 
 Opens a terminal-based interface for navigating your project's specifications and changes.
 
 ---
 
-### `openspec show`
+### `spec-x show`
 
 Display details of a change or spec.
 
 ```
-openspec show [item-name] [options]
+spec-x show [item-name] [options]
 ```
 
 **Arguments:**
@@ -428,28 +428,28 @@ openspec show [item-name] [options]
 
 ```bash
 # Interactive selection
-openspec show
+spec-x show
 
 # Show a specific change
-openspec show add-dark-mode
+spec-x show add-dark-mode
 
 # Show a specific spec
-openspec show auth --type spec
+spec-x show auth --type spec
 
 # JSON output for parsing
-openspec show add-dark-mode --json
+spec-x show add-dark-mode --json
 ```
 
 ---
 
 ## Validation Commands
 
-### `openspec validate`
+### `spec-x validate`
 
 Validate changes and specs for structural issues.
 
 ```
-openspec validate [item-name] [options]
+spec-x validate [item-name] [options]
 ```
 
 **Arguments:**
@@ -468,26 +468,26 @@ openspec validate [item-name] [options]
 | `--type <type>` | Specify type when name is ambiguous: `change` or `spec` |
 | `--strict` | Enable strict validation mode |
 | `--json` | Output as JSON |
-| `--concurrency <n>` | Max parallel validations (default: 6, or `OPENSPEC_CONCURRENCY` env) |
+| `--concurrency <n>` | Max parallel validations (default: 6, or `SPECX_CONCURRENCY` env) |
 | `--no-interactive` | Disable prompts |
 
 **Examples:**
 
 ```bash
 # Interactive validation
-openspec validate
+spec-x validate
 
 # Validate a specific change
-openspec validate add-dark-mode
+spec-x validate add-dark-mode
 
 # Validate all changes
-openspec validate --changes
+spec-x validate --changes
 
 # Validate everything with JSON output (for CI/scripts)
-openspec validate --all --json
+spec-x validate --all --json
 
 # Strict validation with increased parallelism
-openspec validate --all --strict --concurrency 12
+spec-x validate --all --strict --concurrency 12
 ```
 
 **Output (text):**
@@ -527,12 +527,12 @@ Validating add-dark-mode...
 
 ## Lifecycle Commands
 
-### `openspec archive`
+### `spec-x archive`
 
 Archive a completed change and merge delta specs into main specs.
 
 ```
-openspec archive [change-name] [options]
+spec-x archive [change-name] [options]
 ```
 
 **Arguments:**
@@ -553,24 +553,24 @@ openspec archive [change-name] [options]
 
 ```bash
 # Interactive archive
-openspec archive
+spec-x archive
 
 # Archive specific change
-openspec archive add-dark-mode
+spec-x archive add-dark-mode
 
 # Archive without prompts (CI/scripts)
-openspec archive add-dark-mode --yes
+spec-x archive add-dark-mode --yes
 
 # Archive a tooling change that doesn't affect specs
-openspec archive update-ci-config --skip-specs
+spec-x archive update-ci-config --skip-specs
 ```
 
 **What it does:**
 
 1. Validates the change (unless `--no-validate`)
 2. Prompts for confirmation (unless `--yes`)
-3. Merges delta specs into `openspec/specs/`
-4. Moves change folder to `openspec/changes/archive/YYYY-MM-DD-<name>/`
+3. Merges delta specs into `spec-x/specs/`
+4. Moves change folder to `spec-x/changes/archive/YYYY-MM-DD-<name>/`
 
 ---
 
@@ -578,12 +578,12 @@ openspec archive update-ci-config --skip-specs
 
 These commands support the artifact-driven OPSX workflow. They're useful for both humans checking progress and agents determining next steps.
 
-### `openspec status`
+### `spec-x status`
 
 Display artifact completion status for a change.
 
 ```
-openspec status [options]
+spec-x status [options]
 ```
 
 **Options:**
@@ -598,13 +598,13 @@ openspec status [options]
 
 ```bash
 # Interactive status check
-openspec status
+spec-x status
 
 # Status for specific change
-openspec status --change add-dark-mode
+spec-x status --change add-dark-mode
 
 # JSON for agent use
-openspec status --change add-dark-mode --json
+spec-x status --change add-dark-mode --json
 ```
 
 **Output (text):**
@@ -639,12 +639,12 @@ Progress: 2/4 artifacts complete
 
 ---
 
-### `openspec instructions`
+### `spec-x instructions`
 
 Get enriched instructions for creating an artifact or applying tasks. Used by AI agents to understand what to create next.
 
 ```
-openspec instructions [artifact] [options]
+spec-x instructions [artifact] [options]
 ```
 
 **Arguments:**
@@ -667,16 +667,16 @@ openspec instructions [artifact] [options]
 
 ```bash
 # Get instructions for next artifact
-openspec instructions --change add-dark-mode
+spec-x instructions --change add-dark-mode
 
 # Get specific artifact instructions
-openspec instructions design --change add-dark-mode
+spec-x instructions design --change add-dark-mode
 
 # Get apply/implementation instructions
-openspec instructions apply --change add-dark-mode
+spec-x instructions apply --change add-dark-mode
 
 # JSON for agent consumption
-openspec instructions design --change add-dark-mode --json
+spec-x instructions design --change add-dark-mode --json
 ```
 
 **Output includes:**
@@ -688,12 +688,12 @@ openspec instructions design --change add-dark-mode --json
 
 ---
 
-### `openspec templates`
+### `spec-x templates`
 
 Show resolved template paths for all artifacts in a schema.
 
 ```
-openspec templates [options]
+spec-x templates [options]
 ```
 
 **Options:**
@@ -707,13 +707,13 @@ openspec templates [options]
 
 ```bash
 # Show template paths for default schema
-openspec templates
+spec-x templates
 
 # Show templates for custom schema
-openspec templates --schema my-workflow
+spec-x templates --schema my-workflow
 
 # JSON for programmatic use
-openspec templates --json
+spec-x templates --json
 ```
 
 **Output (text):**
@@ -722,20 +722,20 @@ openspec templates --json
 Schema: spec-driven
 
 Templates:
-  proposal  → ~/.openspec/schemas/spec-driven/templates/proposal.md
-  specs     → ~/.openspec/schemas/spec-driven/templates/specs.md
-  design    → ~/.openspec/schemas/spec-driven/templates/design.md
-  tasks     → ~/.openspec/schemas/spec-driven/templates/tasks.md
+  proposal  → ~/.spec-x/schemas/spec-driven/templates/proposal.md
+  specs     → ~/.spec-x/schemas/spec-driven/templates/specs.md
+  design    → ~/.spec-x/schemas/spec-driven/templates/design.md
+  tasks     → ~/.spec-x/schemas/spec-driven/templates/tasks.md
 ```
 
 ---
 
-### `openspec schemas`
+### `spec-x schemas`
 
 List available workflow schemas with their descriptions and artifact flows.
 
 ```
-openspec schemas [options]
+spec-x schemas [options]
 ```
 
 **Options:**
@@ -747,7 +747,7 @@ openspec schemas [options]
 **Example:**
 
 ```bash
-openspec schemas
+spec-x schemas
 ```
 
 **Output:**
@@ -770,12 +770,12 @@ Available schemas:
 
 Commands for creating and managing custom workflow schemas.
 
-### `openspec schema init`
+### `spec-x schema init`
 
 Create a new project-local schema.
 
 ```
-openspec schema init <name> [options]
+spec-x schema init <name> [options]
 ```
 
 **Arguments:**
@@ -799,10 +799,10 @@ openspec schema init <name> [options]
 
 ```bash
 # Interactive schema creation
-openspec schema init research-first
+spec-x schema init research-first
 
 # Non-interactive with specific artifacts
-openspec schema init rapid \
+spec-x schema init rapid \
   --description "Rapid iteration workflow" \
   --artifacts "proposal,tasks" \
   --default
@@ -811,7 +811,7 @@ openspec schema init rapid \
 **What it creates:**
 
 ```
-openspec/schemas/<name>/
+spec-x/schemas/<name>/
 ├── schema.yaml           # Schema definition
 └── templates/
     ├── proposal.md       # Template for each artifact
@@ -822,12 +822,12 @@ openspec/schemas/<name>/
 
 ---
 
-### `openspec schema fork`
+### `spec-x schema fork`
 
 Copy an existing schema to your project for customization.
 
 ```
-openspec schema fork <source> [name] [options]
+spec-x schema fork <source> [name] [options]
 ```
 
 **Arguments:**
@@ -848,17 +848,17 @@ openspec schema fork <source> [name] [options]
 
 ```bash
 # Fork the built-in spec-driven schema
-openspec schema fork spec-driven my-workflow
+spec-x schema fork spec-driven my-workflow
 ```
 
 ---
 
-### `openspec schema validate`
+### `spec-x schema validate`
 
 Validate a schema's structure and templates.
 
 ```
-openspec schema validate [name] [options]
+spec-x schema validate [name] [options]
 ```
 
 **Arguments:**
@@ -878,20 +878,20 @@ openspec schema validate [name] [options]
 
 ```bash
 # Validate a specific schema
-openspec schema validate my-workflow
+spec-x schema validate my-workflow
 
 # Validate all schemas
-openspec schema validate
+spec-x schema validate
 ```
 
 ---
 
-### `openspec schema which`
+### `spec-x schema which`
 
 Show where a schema resolves from (useful for debugging precedence).
 
 ```
-openspec schema which [name] [options]
+spec-x schema which [name] [options]
 ```
 
 **Arguments:**
@@ -911,32 +911,32 @@ openspec schema which [name] [options]
 
 ```bash
 # Check where a schema comes from
-openspec schema which spec-driven
+spec-x schema which spec-driven
 ```
 
 **Output:**
 
 ```
 spec-driven resolves from: package
-  Source: /usr/local/lib/node_modules/@fission-ai/openspec/schemas/spec-driven
+  Source: /usr/local/lib/node_modules/@fission-ai/spec-x/schemas/spec-driven
 ```
 
 **Schema precedence:**
 
-1. Project: `openspec/schemas/<name>/`
-2. User: `~/.local/share/openspec/schemas/<name>/`
+1. Project: `spec-x/schemas/<name>/`
+2. User: `~/.local/share/spec-x/schemas/<name>/`
 3. Package: Built-in schemas
 
 ---
 
 ## Configuration Commands
 
-### `openspec config`
+### `spec-x config`
 
-View and modify global OpenSpec configuration.
+View and modify global spec-x configuration.
 
 ```
-openspec config <subcommand> [options]
+spec-x config <subcommand> [options]
 ```
 
 **Subcommands:**
@@ -956,57 +956,57 @@ openspec config <subcommand> [options]
 
 ```bash
 # Show config file path
-openspec config path
+spec-x config path
 
 # List all settings
-openspec config list
+spec-x config list
 
 # Get a specific value
-openspec config get telemetry.enabled
+spec-x config get telemetry.enabled
 
 # Set a value
-openspec config set telemetry.enabled false
+spec-x config set telemetry.enabled false
 
 # Set a string value explicitly
-openspec config set user.name "My Name" --string
+spec-x config set user.name "My Name" --string
 
 # Remove a custom setting
-openspec config unset user.name
+spec-x config unset user.name
 
 # Reset all configuration
-openspec config reset --all --yes
+spec-x config reset --all --yes
 
 # Edit config in your editor
-openspec config edit
+spec-x config edit
 
 # Configure profile with action-based wizard
-openspec config profile
+spec-x config profile
 
 # Fast preset: switch workflows to core (keeps delivery mode)
-openspec config profile core
+spec-x config profile core
 ```
 
-`openspec config profile` starts with a current-state summary, then lets you choose:
+`spec-x config profile` starts with a current-state summary, then lets you choose:
 - Change delivery + workflows
 - Change delivery only
 - Change workflows only
 - Keep current settings (exit)
 
 If you keep current settings, no changes are written and no update prompt is shown.
-If there are no config changes but the current project or workspace files are out of sync with your global profile/delivery, OpenSpec will show a warning and suggest `openspec update` for repo-local projects or `openspec workspace update` for workspace-local skills.
+If there are no config changes but the current project or workspace files are out of sync with your global profile/delivery, spec-x will show a warning and suggest `spec-x update` for repo-local projects or `spec-x workspace update` for workspace-local skills.
 Pressing `Ctrl+C` also cancels the flow cleanly (no stack trace) and exits with code `130`.
-In the workflow checklist, `[x]` means the workflow is selected in global config. To apply those selections to project files, run `openspec update` (or choose `Apply changes to this project now?` when prompted inside a project). From inside a workspace, use `openspec workspace update` to refresh workspace-local skills; this remains skills-only and does not generate workspace slash commands.
+In the workflow checklist, `[x]` means the workflow is selected in global config. To apply those selections to project files, run `spec-x update` (or choose `Apply changes to this project now?` when prompted inside a project). From inside a workspace, use `spec-x workspace update` to refresh workspace-local skills; this remains skills-only and does not generate workspace slash commands.
 
 **Interactive examples:**
 
 ```bash
 # Delivery-only update
-openspec config profile
+spec-x config profile
 # choose: Change delivery only
 # choose delivery: Skills only
 
 # Workflows-only update
-openspec config profile
+spec-x config profile
 # choose: Change workflows only
 # toggle workflows in the checklist, then confirm
 ```
@@ -1015,12 +1015,12 @@ openspec config profile
 
 ## Utility Commands
 
-### `openspec feedback`
+### `spec-x feedback`
 
-Submit feedback about OpenSpec. Creates a GitHub issue.
+Submit feedback about spec-x. Creates a GitHub issue.
 
 ```
-openspec feedback <message> [options]
+spec-x feedback <message> [options]
 ```
 
 **Arguments:**
@@ -1040,18 +1040,18 @@ openspec feedback <message> [options]
 **Example:**
 
 ```bash
-openspec feedback "Add support for custom artifact types" \
+spec-x feedback "Add support for custom artifact types" \
   --body "I'd like to define my own artifact types beyond the built-in ones."
 ```
 
 ---
 
-### `openspec completion`
+### `spec-x completion`
 
-Manage shell completions for the OpenSpec CLI.
+Manage shell completions for the spec-x CLI.
 
 ```
-openspec completion <subcommand> [shell]
+spec-x completion <subcommand> [shell]
 ```
 
 **Subcommands:**
@@ -1068,16 +1068,16 @@ openspec completion <subcommand> [shell]
 
 ```bash
 # Install completions (auto-detects shell)
-openspec completion install
+spec-x completion install
 
 # Install for specific shell
-openspec completion install zsh
+spec-x completion install zsh
 
 # Generate script for manual installation
-openspec completion generate bash > ~/.bash_completion.d/openspec
+spec-x completion generate bash > ~/.bash_completion.d/spec-x
 
 # Uninstall
-openspec completion uninstall
+spec-x completion uninstall
 ```
 
 ---
@@ -1095,10 +1095,10 @@ openspec completion uninstall
 
 | Variable | Description |
 |----------|-------------|
-| `OPENSPEC_TELEMETRY` | Set to `0` to disable telemetry |
+| `SPECX_TELEMETRY` | Set to `0` to disable telemetry |
 | `DO_NOT_TRACK` | Set to `1` to disable telemetry (standard DNT signal) |
-| `OPENSPEC_CONCURRENCY` | Default concurrency for bulk validation (default: 6) |
-| `EDITOR` or `VISUAL` | Editor for `openspec config edit` |
+| `SPECX_CONCURRENCY` | Default concurrency for bulk validation (default: 6) |
+| `EDITOR` or `VISUAL` | Editor for `spec-x config edit` |
 | `NO_COLOR` | Disable color output when set |
 
 ---

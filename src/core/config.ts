@@ -1,11 +1,11 @@
-export const OPENSPEC_DIR_NAME = 'openspec';
+export const SPECX_DIR_NAME = 'spec-x';
 
-export const OPENSPEC_MARKERS = {
-  start: '<!-- OPENSPEC:START -->',
-  end: '<!-- OPENSPEC:END -->'
+export const SPECX_MARKERS = {
+  start: '<!-- SPECX:START -->',
+  end: '<!-- SPECX:END -->'
 };
 
-export interface OpenSpecConfig {
+export interface SpecConfig {
   aiTools: string[];
 }
 

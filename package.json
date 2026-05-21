@@ -1,21 +1,23 @@
 {
-  "name": "@fission-ai/openspec",
-  "version": "1.3.1",
-  "description": "AI-native system for spec-driven development",
+  "name": "@spec-x/cli",
+  "version": "0.1.0",
+  "description": "AI-native system for spec-driven development — GEARS + DIG + proposal-to-archive workflow",
   "keywords": [
-    "openspec",
+    "spec-x",
     "specs",
+    "gears",
+    "dig",
     "cli",
     "ai",
     "development"
   ],
-  "homepage": "https://github.com/Fission-AI/OpenSpec",
+  "homepage": "https://github.com/your-org/spec-x",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Fission-AI/OpenSpec"
+    "url": "https://github.com/your-org/spec-x"
   },
   "license": "MIT",
-  "author": "OpenSpec Contributors",
+  "author": "spec-x Contributors",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -27,7 +29,7 @@
     }
   },
   "bin": {
-    "openspec": "./bin/openspec.js"
+    "spec-x": "./bin/spec-x.js"
   },
   "files": [
     "dist",
@@ -42,7 +44,7 @@
     "lint": "eslint src/",
     "build": "node build.js",
     "dev": "tsc --watch",
-    "dev:cli": "pnpm build && node bin/openspec.js",
+    "dev:cli": "pnpm build && node bin/spec-x.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",

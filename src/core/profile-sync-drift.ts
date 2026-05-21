@@ -12,17 +12,17 @@ type WorkflowId = (typeof ALL_WORKFLOWS)[number];
  * Maps workflow IDs to their skill directory names.
  */
 export const WORKFLOW_TO_SKILL_DIR: Record<WorkflowId, string> = {
-  'explore': 'openspec-explore',
-  'new': 'openspec-new-change',
-  'continue': 'openspec-continue-change',
-  'apply': 'openspec-apply-change',
-  'ff': 'openspec-ff-change',
-  'sync': 'openspec-sync-specs',
-  'archive': 'openspec-archive-change',
-  'bulk-archive': 'openspec-bulk-archive-change',
-  'verify': 'openspec-verify-change',
-  'onboard': 'openspec-onboard',
-  'propose': 'openspec-propose',
+  'explore': 'spec-x-explore',
+  'new': 'spec-x-new-change',
+  'continue': 'spec-x-continue-change',
+  'apply': 'spec-x-apply-change',
+  'ff': 'spec-x-ff-change',
+  'sync': 'spec-x-sync-specs',
+  'archive': 'spec-x-archive-change',
+  'bulk-archive': 'spec-x-bulk-archive-change',
+  'verify': 'spec-x-verify-change',
+  'onboard': 'spec-x-onboard',
+  'propose': 'spec-x-propose',
 };
 
 function toKnownWorkflows(workflows: readonly string[]): WorkflowId[] {
@@ -33,7 +33,7 @@ function toKnownWorkflows(workflows: readonly string[]): WorkflowId[] {
 }
 
 /**
- * Checks whether a tool has at least one generated OpenSpec command file.
+ * Checks whether a tool has at least one generated spec-x command file.
  */
 export function toolHasAnyConfiguredCommand(projectPath: string, toolId: string): boolean {
   const adapter = CommandAdapterRegistry.get(toolId);

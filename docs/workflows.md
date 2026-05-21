@@ -1,6 +1,6 @@
 # Workflows
 
-This guide covers common workflow patterns for OpenSpec and when to use each one. For basic setup, see [Getting Started](getting-started.md). For command reference, see [Commands](commands.md).
+This guide covers common workflow patterns for spec-x and when to use each one. For basic setup, see [Getting Started](getting-started.md). For command reference, see [Commands](commands.md).
 
 ## Philosophy: Actions, Not Phases
 
@@ -50,8 +50,8 @@ Typical flow:
 If you want explicit scaffold-and-build commands (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:bulk-archive`, `/opsx:onboard`), enable them with:
 
 ```bash
-openspec config profile
-openspec update
+spec-x config profile
+spec-x update
 ```
 
 ## Workflow Patterns (Expanded Mode)
@@ -69,7 +69,7 @@ When you know what you want to build and just need to execute:
 ```text
 You: /opsx:new add-logout-button
 
-AI:  Created openspec/changes/add-logout-button/
+AI:  Created spec-x/changes/add-logout-button/
      Ready to create: proposal
 
 You: /opsx:ff
@@ -166,7 +166,7 @@ You: I'm working on add-dark-mode but got pulled into a bug fix
 
 You: /opsx:new fix-login-redirect
 
-AI:  Created openspec/changes/fix-login-redirect/
+AI:  Created spec-x/changes/fix-login-redirect/
 
 You: /opsx:ff
 
@@ -296,8 +296,8 @@ AI:  Archiving add-auth...
 
 You: Yes
 
-AI:  ✓ Synced specs to openspec/specs/auth/spec.md
-     ✓ Moved to openspec/changes/archive/2025-01-24-add-auth/
+AI:  ✓ Synced specs to spec-x/specs/auth/spec.md
+     ✓ Moved to spec-x/changes/archive/2025-01-24-add-auth/
 
      Change archived successfully.
 ```
@@ -418,7 +418,7 @@ Catches mismatches before you close out the change.
 
 ### Name Changes Clearly
 
-Good names make `openspec list` useful:
+Good names make `spec-x list` useful:
 
 ```text
 Good:                          Avoid:

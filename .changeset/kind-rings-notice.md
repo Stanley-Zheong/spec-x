@@ -1,11 +1,11 @@
 ---
-"@fission-ai/openspec": minor
+"@fission-ai/spec-x": minor
 ---
 
 ### New Features
 
-- **Kimi CLI support** — OpenSpec can now initialize Kimi CLI as a supported skills-only tool using `.kimi/skills/`
+- **Kimi CLI support** — spec-x can now initialize Kimi CLI as a supported skills-only tool using `.kimi/skills/`
 
 ### Other
 
-- Added Kimi-specific docs and init coverage aligned with skill-based `/skill:openspec-*` usage
+- Added Kimi-specific docs and init coverage aligned with skill-based `/skill:spec-x-*` usage

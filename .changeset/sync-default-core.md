@@ -1,5 +1,5 @@
 ---
-"@fission-ai/openspec": minor
+"@fission-ai/spec-x": minor
 ---
 
 ### New Features
