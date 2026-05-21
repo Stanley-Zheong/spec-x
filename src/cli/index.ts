@@ -36,6 +36,7 @@ import {
   type NewChangeOptions,
 } from '../commands/workflow/index.js';
 import { maybeShowTelemetryNotice, trackCommand, shutdown } from '../telemetry/index.js';
+import { scaffoldProject } from '../scaffold/index.js';
 
 const program = new Command();
 const require = createRequire(import.meta.url);
@@ -517,6 +518,24 @@ newCmd
     } catch (error) {
       console.log();
       ora().fail(`Error: ${(error as Error).message}`);
+      process.exit(1);
+    }
+  });
+
+// Scaffold command — create specs/ directory with DIG structure
+program
+  .command('scaffold')
+  .description('Create specs/ directory with DIG structure (decisions, iterations, user, dev, test)')
+  .option('--force', 'Overwrite existing specs/ directory')
+  .option('-d, --dir <path>', 'Target directory (default: current directory)')
+  .action(async (options?: { force?: boolean; dir?: string }) => {
+    try {
+      await scaffoldProject({
+        targetDir: options?.dir,
+        force: options?.force,
+      });
+    } catch (error) {
+      console.error(`Error: ${(error as Error).message}`);
       process.exit(1);
     }
   });

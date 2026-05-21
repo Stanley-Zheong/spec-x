@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'child_process';
-import { existsSync, rmSync } from 'fs';
+import { existsSync, rmSync, cpSync } from 'fs';
 import { createRequire } from 'module';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
 
@@ -24,6 +26,16 @@ console.log('Compiling TypeScript...');
 try {
   runTsc(['--version']);
   runTsc();
+
+  // Copy non-TS template files from src to dist
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const srcSpecsDir = path.resolve(__dirname, 'src', 'scaffold', 'specs');
+  const distSpecsDir = path.resolve(__dirname, 'dist', 'scaffold', 'specs');
+  if (existsSync(srcSpecsDir)) {
+    console.log('Copying scaffold templates...');
+    cpSync(srcSpecsDir, distSpecsDir, { recursive: true, force: true });
+  }
+
   console.log('\n✅ Build completed successfully!');
 } catch (error) {
   console.error('\n❌ Build failed!');
