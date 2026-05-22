@@ -1,0 +1,70 @@
+name: gears-driven
+version: 1
+description: GEARS-driven development with DIG structure — uses GEARS format for specs, DIG for documentation organization
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Initial proposal document outlining the change
+    template: proposal.md
+    instruction: |
+      Create the proposal document that establishes WHY this change is needed.
+
+      Sections:
+      - **Intent**: What problem does this solve? Maps to the IR Goal.
+      - **Scope**: What areas are affected (user/dev/test viewpoints)
+      - **Approach**: High-level approach
+
+      Each proposed spec requirement should be expressible in GEARS format.
+      Keep it concise (1-2 pages).
+    requires: []
+
+  - id: specs
+    generates: "specs/**/*.md"
+    description: Detailed specifications in GEARS format
+    template: spec.md
+    instruction: |
+      Create specification files using GEARS syntax:
+
+      [Where <precondition>] [While <state>] [When <trigger>]
+      The <subject> shall <behavior>.
+
+      Organize by viewpoint:
+      - specs/user/<domain>/spec.md — user-facing behavior
+      - specs/dev/<domain>/spec.md — implementation requirements
+      - specs/test/<domain>/spec.md — acceptance criteria
+
+      Delta operations:
+      - ## ADDED Items: new requirements
+      - ## MODIFIED Items: changed requirements (include full updated content)
+      - ## REMOVED Items: deprecated requirements (include Reason + Migration)
+
+      Each requirement MUST have at least one Scenario with WHEN/THEN steps.
+    requires:
+      - proposal
+
+  - id: design
+    generates: design.md
+    description: Technical design document
+    template: design.md
+    instruction: |
+      Create the design document explaining HOW to implement the change.
+      Same format as spec-driven schema design phase.
+    requires:
+      - proposal
+
+  - id: tasks
+    generates: tasks.md
+    description: Implementation checklist
+    template: tasks.md
+    instruction: |
+      Create trackable implementation tasks grouped by area.
+      Same format as spec-driven schema tasks phase.
+    requires:
+      - specs
+      - design
+
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Read context files, work through pending tasks, mark complete as you go.
