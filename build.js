@@ -29,11 +29,19 @@ try {
 
   // Copy non-TS template files from src to dist
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const srcSpecsDir = path.resolve(__dirname, 'src', 'scaffold', 'specs');
-  const distSpecsDir = path.resolve(__dirname, 'dist', 'scaffold', 'specs');
+  const srcScaffoldDir = path.resolve(__dirname, 'src', 'scaffold');
+  const distScaffoldDir = path.resolve(__dirname, 'dist', 'scaffold');
+  const srcSpecsDir = path.resolve(srcScaffoldDir, 'specs');
+  const distSpecsDir = path.resolve(distScaffoldDir, 'specs');
   if (existsSync(srcSpecsDir)) {
     console.log('Copying scaffold templates...');
     cpSync(srcSpecsDir, distSpecsDir, { recursive: true, force: true });
+  }
+  // Copy agent-specs.txt for scaffold command
+  const agentSpecsSrc = path.resolve(srcScaffoldDir, 'agent-specs.txt');
+  const agentSpecsDest = path.resolve(distScaffoldDir, 'agent-specs.txt');
+  if (existsSync(agentSpecsSrc)) {
+    cpSync(agentSpecsSrc, agentSpecsDest, { force: true });
   }
 
   console.log('\n✅ Build completed successfully!');

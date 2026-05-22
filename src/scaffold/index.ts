@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SCAFFOLD_SPECS_DIR = path.resolve(__dirname, 'specs');
+const AGENT_SPECS_SOURCE = path.resolve(__dirname, 'agent-specs.txt');
 
 export interface ScaffoldOptions {
   targetDir?: string;
@@ -32,6 +33,14 @@ export async function scaffoldProject(options: ScaffoldOptions = {}): Promise<vo
     errorOnExist: false,
   });
 
+  // Copy agent instructions reference file
+  try {
+    const agentSpecsDest = path.join(specDir, 'agent-instructions.md');
+    await fs.copyFile(AGENT_SPECS_SOURCE, agentSpecsDest);
+  } catch {
+    // agent-specs.txt might not exist in dev; skip silently
+  }
+
   console.log(`Created specs/ directory at ${specDir}`);
   console.log('  ├── meta.md          — Spec index with DIG structure overview');
   console.log('  ├── map.md           — Spec coverage map');
@@ -39,7 +48,8 @@ export async function scaffoldProject(options: ScaffoldOptions = {}): Promise<vo
   console.log('  ├── iterations/      — Iteration Records with Goals');
   console.log('  ├── user/            — User-facing behavior specs');
   console.log('  ├── dev/             — Developer-facing implementation specs');
-  console.log('  └── test/            — Test/acceptance specs');
+  console.log('  ├── test/            — Test/acceptance specs');
+  console.log('  └── agent-instructions.md — GEARS/DIG reference for AI agents');
   console.log();
   console.log('Spec format: GEARS (GWT-compatible)');
   console.log('Structure:   DIG (Decisions, Iterations, Goals)');

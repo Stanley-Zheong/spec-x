@@ -1,0 +1,28 @@
+## Specs (Source of Truth)
+
+- Canonical specs live in `specs/`. Start with `specs/map.md`.
+- Specs use **GEARS syntax**:
+  [Where <precondition>] [When <trigger>]
+  The <subject> shall <behavior>.
+- **DIG structure**: `decisions/` for ADRs, `iterations/` with Goals.
+- **Three viewpoints**: `user/`, `dev/`, `test/`.
+- Before coding, read relevant spec files first.
+
+## GEARS Format Reference
+
+[Where <precondition>]
+[When <trigger>]
+The <subject> shall <behavior>.
+
+### Scenario: <name>
+- **WHEN** <action>
+- **THEN** <expected result>
+
+## DIG Structure
+
+specs/
+├── decisions/       # Architecture Decision Records (ADRs)
+├── iterations/      # Iteration Records with Goals
+├── user/           # User-facing behavior specs
+├── dev/            # Implementation specs
+└── test/           # Acceptance test specs
